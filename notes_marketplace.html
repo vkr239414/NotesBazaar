@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NotesBazaar — Student Notes Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Literata:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1209;
+  --paper: #faf7f0;
+  --cream: #f2edd8;
+  --accent: #c84b11;
+  --gold: #d4870a;
+  --sage: #4a6741;
+  --muted: #7a6e5f;
+  --border: #e0d8c4;
+  --card-bg: #fffdf8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Literata', Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ─── NAV ─── */
+nav {
+  background: var(--ink);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--paper);
+  letter-spacing: -0.5px;
+}
+.logo span { color: var(--gold); }
+
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.btn-nav {
+  background: var(--accent);
+  color: white !important;
+  padding: 8px 18px;
+  border-radius: 4px;
+  font-size: 13px !important;
+}
+.btn-nav:hover { background: #a63d0e !important; color: white !important; }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--ink);
+  padding: 80px 32px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(212,135,10,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(212,135,10,0.15);
+  color: var(--gold);
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 5px 12px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--paper);
+  line-height: 1.08;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+
+.hero p {
+  color: #a89f8c;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: #a63d0e; transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--paper);
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* hero card preview */
+.hero-card-preview {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.preview-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.mini-note-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.mini-note-card:hover { border-color: var(--accent); transform: translateX(2px); }
+
+.note-icon {
+  width: 38px; height: 38px;
+  background: var(--cream);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.note-info { flex: 1; min-width: 0; }
+.note-info h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note-info p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.note-price {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ─── STATS ─── */
+.stats-bar {
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 32px;
+}
+.stats-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.stat-num span { color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: 0.5px; }
+
+/* ─── MAIN CONTENT ─── */
+.main { max-width: 1100px; margin: 0 auto; padding: 48px 32px; }
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 32px;
+}
+.tab {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 24px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  color: var(--muted);
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* FILTERS */
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  align-items: center;
+}
+.filter-label { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+.filter-chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--muted);
+}
+.filter-chip:hover, .filter-chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.search-bar {
+  flex: 1;
+  max-width: 320px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: 'Literata', serif;
+  font-size: 14px;
+  background: var(--card-bg);
+  color: var(--ink);
+  outline: none;
+}
+.search-bar:focus { border-color: var(--accent); }
+
+/* NOTES GRID */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.note-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.25s;
+  cursor: pointer;
+  position: relative;
+}
+.note-card:hover { border-color: var(--accent); box-shadow: 0 8px 32px rgba(200,75,17,0.1); transform: translateY(-2px); }
+
+.note-card-thumb {
+  background: var(--cream);
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.subject-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.free-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--sage);
+  color: white;
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.note-card-body { padding: 16px; }
+.note-card-body h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.note-card-body .meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.note-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--paper);
+}
+.price {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--accent);
+}
+.price.free { color: var(--sage); }
+
+.stars { color: var(--gold); font-size: 12px; }
+
+.btn-buy {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-buy:hover { background: var(--accent); }
+.btn-buy.free-btn { background: var(--sage); }
+
+/* ─── SELL SECTION ─── */
+.sell-section {
+  display: none;
+}
+.sell-section.active { display: block; }
+
+.sell-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.form-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.form-card h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: 'Literata', serif;
+  font-size: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  transition: border 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--paper);
+}
+.upload-zone:hover { border-color: var(--accent); background: #fff8f5; }
+.upload-icon { font-size: 32px; margin-bottom: 8px; }
+.upload-zone p { font-size: 14px; color: var(--muted); }
+.upload-zone strong { color: var(--accent); }
+
+.price-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.price-opt {
+  flex: 1;
+  padding: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  text-align: center;
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s;
+  color: var(--muted);
+}
+.price-opt.selected { border-color: var(--accent); color: var(--accent); background: #fff5f2; }
+
+.earnings-box {
+  background: var(--cream);
+  border-radius: 6px;
+  padding: 20px;
+  margin-top: 24px;
+}
+.earnings-box h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.earnings-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.earnings-row.total {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--sage);
+  font-family: 'Syne', sans-serif;
+}
+
+/* HOW IT WORKS */
+.how-section {
+  background: var(--ink);
+  padding: 60px 32px;
+  margin-top: 0;
+}
+.how-inner { max-width: 1100px; margin: 0 auto; }
+.how-inner h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--paper);
+  text-align: center;
+  margin-bottom: 8px;
+}
+.how-inner .subtitle {
+  text-align: center;
+  color: #a89f8c;
+  margin-bottom: 48px;
+  font-size: 15px;
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.step-card {
+  text-align: center;
+  padding: 32px 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.step-card:hover { border-color: rgba(212,135,10,0.3); }
+.step-num-big {
+  font-family: 'Syne', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  color: rgba(212,135,10,0.2);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.step-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--paper);
+  margin-bottom: 8px;
+}
+.step-card p { font-size: 14px; color: #a89f8c; line-height: 1.6; }
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,18,9,0.8);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } }
+.modal-close {
+  position: absolute;
+  top: 16px; right: 20px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.modal h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.modal .price-big {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+/* SUCCESS */
+.success-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--sage);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 6px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  display: none;
+  z-index: 300;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from { transform: translateX(100px); opacity: 0; } }
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  color: #a89f8c;
+  text-align: center;
+  padding: 32px;
+  font-size: 13px;
+  margin-top: 0;
+}
+footer strong { color: var(--gold); font-family: 'Syne', sans-serif; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.section-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card-preview { display: none; }
+  .hero h1 { font-size: 36px; }
+  .sell-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .stats-inner { gap: 24px; }
+  nav { padding: 0 16px; }
+  .nav-links a:not(.btn-nav) { display: none; }
+  .main { padding: 32px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Notes<span>Bazaar</span></div>
+  <div class="nav-links">
+    <a href="#" onclick="showTab('buy')">Browse</a>
+    <a href="#" onclick="showTab('sell')">Sell Notes</a>
+    <a href="#" class="btn-nav" onclick="openModal('login')">Login / Signup</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">📚 India's Student Notes Market</div>
+      <h1>Apne Notes <em>Becho,</em><br>Top Notes <em>Kharido</em></h1>
+      <p>Topper ke handwritten notes, solved papers, aur study material — seedha student se student tak. Padhte raho, kamaate raho.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showTab('buy')">📖 Notes Kharido</button>
+        <button class="btn-outline" onclick="showTab('sell')">💰 Notes Becho</button>
+      </div>
+    </div>
+    <div class="hero-card-preview">
+      <div class="preview-title">🔥 Abhi trending</div>
+      <div class="mini-note-card" onclick="openBuyModal('Physics Ch 1-5 Notes', '₹49')">
+        <div class="note-icon">⚛️</div>
+        <div class="note-info"><h4>Physics Ch 1-5 Notes</h4><p>Class 12 • 48 pages</p></div>
+        <div class="note-price">₹49</div>
+      </div>
+      <div class="mini-note-card" onclick="openBuyModal('Organic Chemistry', '₹79')">
+        <div class="note-icon">🧪</div>
+        <div class="note-info"><h4>Organic Chemistry</h4><p>JEE Level • 92 pages</p></div>
+        <div class="note-price">₹79</div>
+      </div>
+      <div class="mini-note-card" onclick="openBuyModal('Civics UPSC Notes', 'Free')">
+        <div class="note-icon">🏛️</div>
+        <div class="note-info"><h4>Civics UPSC Notes</h4><p>Prelims 2024 • 35 pages</p></div>
+        <div class="note-price" style="color:var(--sage)">FREE</div>
+      </div>
+      <div style="text-align:center; margin-top:14px">
+        <button class="btn-primary" style="font-size:13px; padding:10px 20px" onclick="showTab('buy')">Sab Notes Dekhein →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">2<span>,400+</span></div><div class="stat-label">Notes Listed</div></div>
+    <div class="stat"><div class="stat-num">840<span>+</span></div><div class="stat-label">Active Sellers</div></div>
+    <div class="stat"><div class="stat-num">₹12<span>L+</span></div><div class="stat-label">Students ne kamaya</div></div>
+    <div class="stat"><div class="stat-num">18<span>k+</span></div><div class="stat-label">Happy Students</div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('buy')" id="tab-buy">📖 Notes Kharido</button>
+    <button class="tab" onclick="showTab('sell')" id="tab-sell">💰 Notes Becho</button>
+    <button class="tab" onclick="showTab('dashboard')" id="tab-dashboard">📊 Mera Dashboard</button>
+  </div>
+
+  <!-- BUY SECTION -->
+  <div id="section-buy">
+    <div class="filters">
+      <span class="filter-label">Filter:</span>
+      <div class="filter-chip active" onclick="filterChip(this)">Sab</div>
+      <div class="filter-chip" onclick="filterChip(this)">Class 11-12</div>
+      <div class="filter-chip" onclick="filterChip(this)">JEE / NEET</div>
+      <div class="filter-chip" onclick="filterChip(this)">UPSC</div>
+      <div class="filter-chip" onclick="filterChip(this)">College</div>
+      <div class="filter-chip" onclick="filterChip(this)">Free Only</div>
+      <input class="search-bar" placeholder="🔍 Search notes..." oninput="searchNotes(this.value)" />
+    </div>
+
+    <div class="section-header">
+      <h2>📚 Notes Marketplace</h2>
+      <span style="font-size:13px; color:var(--muted); font-family:'Syne',sans-serif">2,400+ notes available</span>
+    </div>
+
+    <div class="notes-grid" id="notes-grid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+
+  <!-- SELL SECTION -->
+  <div id="section-sell" style="display:none">
+    <div class="sell-grid">
+      <div>
+        <div class="form-card">
+          <h2>📤 Apne Notes Upload Karo</h2>
+
+          <div class="form-group">
+            <label>Notes ka Title *</label>
+            <input type="text" placeholder="e.g. Physics Ch 1-5 Handwritten Notes" id="note-title">
+          </div>
+
+          <div class="form-group">
+            <label>Subject / Category *</label>
+            <select id="note-subject">
+              <option value="">— Select karein —</option>
+              <option>Physics</option>
+              <option>Chemistry</option>
+              <option>Mathematics</option>
+              <option>Biology</option>
+              <option>History</option>
+              <option>Geography</option>
+              <option>Economics</option>
+              <option>Political Science</option>
+              <option>English Literature</option>
+              <option>Computer Science</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Class / Level *</label>
+            <select id="note-level">
+              <option value="">— Select karein —</option>
+              <option>Class 9-10</option>
+              <option>Class 11-12</option>
+              <option>JEE Preparation</option>
+              <option>NEET Preparation</option>
+              <option>UPSC / State PSC</option>
+              <option>College / University</option>
+              <option>Other Competitive Exam</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea placeholder="Batao: kya cover kiya, kitne pages, koi special feature..." id="note-desc"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>File Upload (PDF / Images)</label>
+            <div class="upload-zone" onclick="document.getElementById('file-input').click()">
+              <div class="upload-icon">📎</div>
+              <p><strong>Click to upload</strong> ya drag & drop karo</p>
+              <p style="font-size:12px; margin-top:4px">PDF, JPG, PNG — Max 50MB</p>
+            </div>
+            <input type="file" id="file-input" style="display:none" accept=".pdf,.jpg,.png" onchange="fileSelected(this)">
+            <div id="file-name" style="font-size:12px; color:var(--sage); margin-top:6px; font-family:'Syne',sans-serif"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="form-card">
+          <h2>💰 Price Set Karo</h2>
+
+          <div class="price-toggle">
+            <div class="price-opt selected" onclick="selectPrice('paid', this)">💰 Paid</div>
+            <div class="price-opt" onclick="selectPrice('free', this)">🆓 Free</div>
+          </div>
+
+          <div id="price-input-section" class="form-group">
+            <label>Apna Price Set Karo (₹)</label>
+            <input type="number" placeholder="e.g. 49" id="price-val" min="9" max="999" oninput="calcEarnings()" value="49">
+            <div style="font-size:12px; color:var(--muted); margin-top:4px">Recommended: ₹29 – ₹199</div>
+          </div>
+
+          <div class="earnings-box">
+            <h3>📊 Aapki Kamaai</h3>
+            <div class="earnings-row"><span>Aapka Price</span><span id="earn-price">₹49</span></div>
+            <div class="earnings-row"><span>Platform fee (15%)</span><span id="earn-fee">- ₹7</span></div>
+            <div class="earnings-row"><span>Payment Gateway (2%)</span><span id="earn-gw">- ₹1</span></div>
+            <div class="earnings-row total"><span>Aapko milega</span><span id="earn-net">₹41</span></div>
+            <div style="font-size:12px; color:var(--muted); margin-top:8px">10 sales = <strong id="earn-10" style="color:var(--sage)">₹410</strong> direct aapke account mein</div>
+          </div>
+
+          <div class="form-card" style="border:none; padding:0; margin-top:24px">
+            <div class="form-group">
+              <label>UPI ID (Payment ke liye)</label>
+              <input type="text" placeholder="yourname@upi">
+            </div>
+            <div class="form-group">
+              <label>Mobile Number</label>
+              <input type="tel" placeholder="+91 XXXXXXXXXX">
+            </div>
+          </div>
+
+          <button class="btn-primary" style="width:100%; margin-top:8px; padding:16px; font-size:15px" onclick="submitNote()">🚀 Notes Publish Karo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="section-dashboard" style="display:none">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:32px">
+      <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:20px; text-align:center">
+        <div style="font-size:32px; font-weight:800; font-family:'Syne',sans-serif; color:var(--accent)">₹1,240</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px">Total Kamaai</div>
+      </div>
+      <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:20px; text-align:center">
+        <div style="font-size:32px; font-weight:800; font-family:'Syne',sans-serif; color:var(--sage)">31</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px">Total Sales</div>
+      </div>
+      <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:20px; text-align:center">
+        <div style="font-size:32px; font-weight:800; font-family:'Syne',sans-serif; color:var(--gold)">4</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px">Meri Notes</div>
+      </div>
+      <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:20px; text-align:center">
+        <div style="font-size:32px; font-weight:800; font-family:'Syne',sans-serif">⭐ 4.8</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px">Average Rating</div>
+      </div>
+    </div>
+    <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:24px">
+      <h3 style="font-family:'Syne',sans-serif; font-weight:800; margin-bottom:16px">📋 Meri Listed Notes</h3>
+      <table style="width:100%; border-collapse:collapse; font-size:14px">
+        <thead>
+          <tr style="border-bottom:2px solid var(--border)">
+            <th style="text-align:left; padding:8px 0; font-family:'Syne',sans-serif; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px">Title</th>
+            <th style="text-align:center; padding:8px; font-family:'Syne',sans-serif; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px">Sales</th>
+            <th style="text-align:right; padding:8px 0; font-family:'Syne',sans-serif; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px">Kamaai</th>
+          </tr>
+        </thead>
+        <tbody id="dash-table">
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:12px 0">⚛️ Physics Ch 1-5 Notes</td>
+            <td style="text-align:center; padding:12px">18</td>
+            <td style="text-align:right; padding:12px 0; color:var(--accent); font-family:'Syne',sans-serif; font-weight:700">₹738</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:12px 0">🧪 Chemistry Organic Notes</td>
+            <td style="text-align:center; padding:12px">9</td>
+            <td style="text-align:right; padding:12px 0; color:var(--accent); font-family:'Syne',sans-serif; font-weight:700">₹369</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:12px 0">📐 Maths Formula Sheet</td>
+            <td style="text-align:center; padding:12px">4</td>
+            <td style="text-align:right; padding:12px 0; color:var(--sage); font-family:'Syne',sans-serif; font-weight:700">Free</td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="btn-primary" style="margin-top:20px" onclick="showTab('sell')">+ Naya Note Add Karo</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-section">
+  <div class="how-inner">
+    <h2>Kaise Kaam Karta Hai?</h2>
+    <p class="subtitle">Teen simple steps — padhna bhi, kamaana bhi</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num-big">01</div>
+        <h3>📝 Notes Upload Karo</h3>
+        <p>Apne handwritten ya typed notes PDF mein convert karo aur upload karo. Price aap set karo — ya free raho.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num-big">02</div>
+        <h3>🛒 Students Khareedein</h3>
+        <p>Dusre students aapke notes dhundhenge, preview dekhenge, aur UPI/Card se instant payment karenge.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num-big">03</div>
+        <h3>💸 Seedha Paisa Milega</h3>
+        <p>Har sale ke baad paise directly aapke UPI account mein — 3-5 business days mein. Koi minimum withdrawal nahi.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-size:22px; font-family:'Syne',sans-serif; font-weight:800; margin-bottom:8px">Notes<strong>Bazaar</strong></div>
+  <p>India ka sabse bada student notes platform 📚</p>
+  <p style="margin-top:8px; font-size:11px">Made with ❤️ for Indian students &nbsp;|&nbsp; Support: help@notesbazaar.in &nbsp;|&nbsp; Bihar, India</p>
+</footer>
+
+<!-- BUY MODAL -->
+<div class="modal-overlay" id="modal-buy">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('buy')">✕</button>
+    <div style="font-size:48px; margin-bottom:8px" id="modal-icon">⚛️</div>
+    <h2 id="modal-title">Physics Notes</h2>
+    <div style="font-size:13px; color:var(--muted); margin-bottom:16px; font-family:'Syne',sans-serif" id="modal-meta">Class 12 • 48 pages • 4.9 ⭐</div>
+    <div class="price-big" id="modal-price">₹49</div>
+    <div style="background:var(--cream); border-radius:6px; padding:14px; margin-bottom:20px; font-size:13px; color:var(--muted)">
+      ✅ Instant download after payment<br>
+      ✅ PDF format — mobile + desktop<br>
+      ✅ 7-day refund guarantee
+    </div>
+    <div class="form-group">
+      <label>UPI ID se Pay Karo</label>
+      <input type="text" placeholder="yourname@upi" id="upi-input">
+    </div>
+    <button class="btn-primary" style="width:100%; padding:14px; font-size:15px" onclick="completePurchase()">💳 Pay Karo & Download Karo</button>
+    <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:12px">🔒 Secure payment via Razorpay</p>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <h2 style="margin-bottom:4px">👋 Welcome!</h2>
+    <p style="font-size:14px; color:var(--muted); margin-bottom:24px">Login karein ya naya account banayein</p>
+    <div class="form-group">
+      <label>Mobile Number / Email</label>
+      <input type="text" placeholder="+91 XXXXXXXXXX">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="btn-primary" style="width:100%; padding:14px; margin-bottom:12px" onclick="closeModal('login'); showToast('Login successful! 🎉')">Login Karo</button>
+    <button class="btn-outline" style="width:100%; padding:14px; background:transparent; border-color:var(--border)" onclick="closeModal('login'); showToast('OTP sent! ✉️')">📱 OTP se Login</button>
+    <p style="font-size:12px; color:var(--muted); text-align:center; margin-top:16px">Naya account? <a href="#" style="color:var(--accent)" onclick="closeModal('login'); showToast('Registration form open!')">Register karein</a></p>
+  </div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div class="success-toast" id="toast">✅ Success!</div>
+
+<script>
+// ─── DATA ───
+const notes = [
+  { id:1, icon:'⚛️', title:'Physics Ch 1-5 Complete Notes', subject:'Physics', level:'Class 12', pages:48, price:49, rating:4.9, sales:34, free:false },
+  { id:2, icon:'🧪', title:'Organic Chemistry Reactions', subject:'Chemistry', level:'JEE', pages:92, price:79, rating:4.8, sales:21, free:false },
+  { id:3, icon:'🏛️', title:'Polity UPSC Notes 2024', subject:'Political Science', level:'UPSC', pages:35, price:0, rating:4.7, sales:88, free:true },
+  { id:4, icon:'📐', title:'Maths Formulas Cheat Sheet', subject:'Mathematics', level:'Class 12', pages:12, price:19, rating:4.6, sales:56, free:false },
+  { id:5, icon:'🌍', title:'World Geography Summary', subject:'Geography', level:'UPSC', pages:60, price:59, rating:4.9, sales:14, free:false },
+  { id:6, icon:'🔬', title:'Biology NEET Chapter-wise', subject:'Biology', level:'NEET', pages:120, price:99, rating:5.0, sales:42, free:false },
+  { id:7, icon:'💻', title:'Data Structures Notes (DSA)', subject:'Computer Science', level:'College', pages:80, price:0, rating:4.5, sales:103, free:true },
+  { id:8, icon:'📜', title:'Modern History Notes', subject:'History', level:'UPSC', pages:55, price:49, rating:4.8, sales:27, free:false },
+  { id:9, icon:'💡', title:'Class 11 Physics Waves & SHM', subject:'Physics', level:'Class 11-12', pages:32, price:29, rating:4.7, sales:18, free:false },
+];
+
+let activeFilter = 'Sab';
+
+function renderNotes(arr) {
+  const grid = document.getElementById('notes-grid');
+  if (!arr.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--muted);font-family:\'Syne\',sans-serif">Koi notes nahi mili 😢</div>';
+    return;
+  }
+  grid.innerHTML = arr.map(n => `
+    <div class="note-card" onclick="openBuyModal('${n.title}', '${n.free ? 'Free' : '₹'+n.price}', '${n.icon}', '${n.level} • ${n.pages} pages • ${n.rating} ⭐')">
+      <div class="note-card-thumb">
+        <span class="subject-badge">${n.subject}</span>
+        ${n.free ? '<span class="free-badge">FREE</span>' : ''}
+        <span style="font-size:44px">${n.icon}</span>
+      </div>
+      <div class="note-card-body">
+        <h3>${n.title}</h3>
+        <div class="meta">
+          <span>📋 ${n.level}</span>
+          <span>📄 ${n.pages} pages</span>
+          <span>${n.sales} downloads</span>
+        </div>
+        <div class="stars">${'★'.repeat(Math.floor(n.rating))}${'☆'.repeat(5-Math.floor(n.rating))} ${n.rating}</div>
+      </div>
+      <div class="note-card-footer">
+        <div class="price ${n.free?'free':''}">${n.free ? 'FREE' : '₹'+n.price}</div>
+        <button class="btn-buy ${n.free?'free-btn':''}" onclick="event.stopPropagation(); openBuyModal('${n.title}','${n.free?'Free':'₹'+n.price}','${n.icon}','${n.level} • ${n.pages} pages • ${n.rating} ⭐')">
+          ${n.free ? '⬇ Download' : '🛒 Buy Now'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderNotes(notes);
+
+function filterChip(el) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter = el.textContent.trim();
+  applyFilters();
+}
+
+function searchNotes(q) {
+  applyFilters(q);
+}
+
+function applyFilters(q = '') {
+  let filtered = notes;
+  if (activeFilter === 'Free Only') filtered = filtered.filter(n => n.free);
+  else if (activeFilter === 'JEE / NEET') filtered = filtered.filter(n => n.level.includes('JEE') || n.level.includes('NEET'));
+  else if (activeFilter === 'UPSC') filtered = filtered.filter(n => n.level.includes('UPSC'));
+  else if (activeFilter === 'Class 11-12') filtered = filtered.filter(n => n.level.includes('Class'));
+  else if (activeFilter === 'College') filtered = filtered.filter(n => n.level === 'College');
+  if (q) filtered = filtered.filter(n => n.title.toLowerCase().includes(q.toLowerCase()) || n.subject.toLowerCase().includes(q.toLowerCase()));
+  renderNotes(filtered);
+}
+
+// ─── TABS ───
+function showTab(tab) {
+  ['buy','sell','dashboard'].forEach(t => {
+    document.getElementById('section-'+t).style.display = t===tab ? 'block' : 'none';
+    document.getElementById('tab-'+t).classList.toggle('active', t===tab);
+  });
+}
+
+// ─── MODALS ───
+function openBuyModal(title, price, icon='📚', meta='') {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-price').textContent = price;
+  document.getElementById('modal-price').className = 'price-big' + (price==='Free'?' free':'');
+  document.getElementById('modal-icon').textContent = icon;
+  document.getElementById('modal-meta').textContent = meta;
+  document.getElementById('modal-buy').classList.add('show');
+}
+
+function openModal(id) {
+  document.getElementById('modal-'+id).classList.add('show');
+}
+
+function closeModal(id) {
+  document.getElementById('modal-'+id).classList.remove('show');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); });
+});
+
+function completePurchase() {
+  const upi = document.getElementById('upi-input').value;
+  if (!upi) { alert('UPI ID daalo!'); return; }
+  closeModal('buy');
+  showToast('🎉 Purchase successful! Download shuru ho rahi hai...');
+}
+
+// ─── SELL ───
+let priceType = 'paid';
+function selectPrice(type, el) {
+  priceType = type;
+  document.querySelectorAll('.price-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('price-input-section').style.display = type==='paid' ? 'block' : 'none';
+  calcEarnings();
+}
+
+function calcEarnings() {
+  const p = parseInt(document.getElementById('price-val').value) || 49;
+  const fee = Math.round(p * 0.15);
+  const gw = Math.round(p * 0.02);
+  const net = p - fee - gw;
+  document.getElementById('earn-price').textContent = '₹'+p;
+  document.getElementById('earn-fee').textContent = '- ₹'+fee;
+  document.getElementById('earn-gw').textContent = '- ₹'+gw;
+  document.getElementById('earn-net').textContent = '₹'+net;
+  document.getElementById('earn-10').textContent = '₹'+(net*10);
+}
+
+function fileSelected(input) {
+  if (input.files[0]) {
+    document.getElementById('file-name').textContent = '✅ ' + input.files[0].name;
+  }
+}
+
+function submitNote() {
+  const title = document.getElementById('note-title').value;
+  const subject = document.getElementById('note-subject').value;
+  const level = document.getElementById('note-level').value;
+  if (!title || !subject || !level) { alert('Sabhi required fields bharein!'); return; }
+  showToast('🚀 Notes successfully publish ho gaye!');
+  showTab('dashboard');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 3500);
+}
+</script>
+</body>
+</html>
